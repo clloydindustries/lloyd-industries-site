@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACARS Logbook: Support · Lloyd Industries</title>
+<meta name="description" content="Help with ACARS Logbook: scanning ACARS, your schedule link, FlightAware, sync, backups and contact.">
+<meta name="theme-color" content="#011567">
+<link rel="canonical" href="https://lloyd-industries.com/acars-logbook/support">
+<!-- Served at lloyd-industries.com/acars-logbook/support. Source: ACARS Logbook repo store/support.html -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --navy: #011567;
+  --deep: #030a2a;
+  --plate: #0b1a52;
+  --line: #24397f;
+  --gold: #f8c838;
+  --silver: #d7dbe6;
+  --sub: #a3acc9;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh; display: flex; flex-direction: column;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #0d2a8a 0%, rgba(13,42,138,0) 60%),
+    linear-gradient(180deg, #021050 0%, var(--deep) 70%);
+  background-attachment: fixed;
+  color: var(--silver);
+  font-family: var(--body);
+}
+/* faint blueprint grid, same as the home page */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(120,150,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,150,255,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 70%, transparent 100%);
+}
+a { color: var(--gold); }
+main { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 40px 20px 56px; display: grid; gap: 28px; }
+.top { display: grid; justify-items: center; text-align: center; gap: 16px; }
+.top img { width: min(300px, 70vw); height: auto; display: block; filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.02; margin: 0; color: #fff; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--gold); }
+.lede { max-width: 60ch; margin: 0; font-size: 1.12rem; line-height: 1.6; color: var(--sub); }
+
+.case {
+  position: relative; padding: 30px 30px 26px; background: linear-gradient(180deg, #0b1a52, #071140);
+  border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
+  line-height: 1.6;
+}
+.case .label { position: absolute; left: 22px; top: -12px; font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; background: var(--gold); color: var(--navy); padding: 3px 10px; font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 1.35rem; color: #fff; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h2:first-of-type { margin-top: 6px; }
+.case p, .case li { color: var(--silver); }
+.case ul { padding-left: 1.2em; margin: 8px 0; }
+.case li { margin: 6px 0; }
+.case li::marker { color: var(--gold); }
+.case b { color: #fff; font-weight: 600; }
+.meta { font-family: var(--mono); font-size: .76rem; letter-spacing: .06em; color: var(--sub); display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.chip { border: 1px solid var(--line); background: rgba(11,26,82,.7); padding: 7px 12px; }
+.chip b { color: var(--gold); font-weight: 600; }
+
+footer { position: relative; z-index: 2; border-top: 3px solid var(--gold); background: var(--navy); }
+footer .in { max-width: 1120px; margin: 0 auto; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: .9rem; color: var(--sub); }
+footer img { height: 26px; width: auto; display: block; }
+footer .l { display: flex; align-items: center; gap: 12px; }
+footer a { color: var(--sub); }
+@media (max-width: 640px) { main { padding-top: 28px; } .case { padding: 26px 18px 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="top">
+    <a href="/"><img src="/assets/logo-full.png" alt="Lloyd Industries"></a>
+    <span class="eyebrow"><span class="dot"></span>ACARS Logbook</span>
+    <h1>Support</h1>
+    <p class="lede">Help with ACARS Logbook, the lazy pilot's logbook. Can't find your answer? Email <a href="mailto:acarslogbook@lloyd-industries.com">acarslogbook@lloyd-industries.com</a>. A real
+    pilot reads every message.</p>
+  </section>
+
+  <section class="meta" aria-label="About this page">
+    <span class="chip">Updated <b>December 3, 2026</b></span>
+    <span class="chip">Developer <b>Lloyd Industries</b></span>
+    <a class="chip" href="/acars-logbook/privacy" style="color:inherit;text-decoration:none">Privacy <b>Policy</b></a>
+  </section>
+
+  <article class="case">
+    <span class="label">SUPPORT · ACARS LOGBOOK</span>
+
+    <h2>Getting started</h2>
+    <p>The first time you open the app, enter your name, airline, seat and the aircraft you fly. You can change any of
+    it later in Settings → Pilot &amp; airline and Aircraft &amp; fleet.</p>
+
+    <h2>Scanning the ACARS page</h2>
+    <ul>
+      <li>After block-in, bring up the ACARS page with your OUT, OFF, ON and IN times and tap <b>Scan ACARS</b>.</li>
+      <li>Hold the phone square-on, fill the frame with the page and avoid glare. The page is read on your phone and
+          works without internet.</li>
+      <li>If a time is missing or wrong, retake the photo or type it in before you save. Always check your times.</li>
+      <li>If your airline's page isn't read well, push the MASTER CAUTION light on the screen to send a scan report.
+          New page layouts are added for everyone.</li>
+    </ul>
+
+    <h2>Your schedule</h2>
+    <ul>
+      <li>Settings → Schedule &amp; reserve → <b>Live link</b>. In NOC (NAVBLUE N-Ops): Download roster → Copy link,
+          then tap <b>Paste</b> in the app. If your iPhone asks, tap <b>Allow Paste</b>. Trips, reserve and changes
+          then update on their own.</li>
+      <li>Other schedule systems: choose <b>PDF / other</b>. Import a roster PDF, or copy the AI prompt, paste it into
+          any AI with your schedule, and open the file it gives you. You can also add trips by hand.</li>
+      <li>Your schedule link works like a password. It stays on your device and is never synced or shared.</li>
+    </ul>
+
+    <h2>FlightAware lookup (optional)</h2>
+    <p>For aircraft without ACARS, or a flight you forgot to scan, the app can look up the times by flight number with
+    your own FlightAware AeroAPI key (the Personal tier). Get a key from FlightAware's AeroAPI website, then add it in
+    Settings → FlightAware lookup. The key stays on your device. Any FlightAware charges are between you and
+    FlightAware.</p>
+
+    <h2>Widgets and the one-tap button</h2>
+    <ul>
+      <li><b>iPhone and iPad:</b> open Control Center, tap <b>+</b>, then <b>Add a Control</b>, and pick ACARS Logbook.
+          For the home screen widget, touch and hold the home screen, tap <b>Edit</b> → <b>Add Widget</b>.</li>
+      <li><b>Android:</b> swipe down twice, tap the pencil and drag <b>Scan ACARS</b> into your tiles. For widgets,
+          touch and hold the home screen and tap <b>Widgets</b>.</li>
+      <li>The button follows your log method (Settings → Log method): Scan, or Start and Stop for the timer.</li>
+    </ul>
+
+    <h2>Sync your phone and iPad</h2>
+    <ul>
+      <li>Settings → Sync between devices on the device with your logbook, then enter the code or scan the QR code on
+          the other one. iPhone, iPad and Android all work together.</li>
+      <li>Your logbook is encrypted end to end and there's no account. <b>Stop syncing here</b> turns it off on that
+          device.</li>
+    </ul>
+
+    <h2>Backups and a new phone</h2>
+    <ul>
+      <li>Settings → Backup &amp; restore → <b>Back up (share)</b> saves every flight and your settings to one file.
+          Save it to Google Drive, iCloud Drive, Proton Drive or email it to yourself.</li>
+      <li>On a new phone, install ACARS Logbook and tap <b>Restore</b>. Restoring adds missing flights and never deletes
+          any. Switching between iPhone and Android works the same way.</li>
+      <li>Deleting the app deletes everything on that device, so back up first.</li>
+    </ul>
+
+    <h2>Ideas and problems</h2>
+    <p>Settings → Reports &amp; feedback → <b>Send feedback</b>. Nothing is sent until you confirm. Or email <a href="mailto:acarslogbook@lloyd-industries.com">acarslogbook@lloyd-industries.com</a>.</p>
+
+    <h2>Privacy and your data</h2>
+    <p>Your logbook stays on your devices. No ads, no tracking, no account. Details and how to delete anything you've
+    sent: <a href="/acars-logbook/privacy">Privacy Policy</a>.</p>
+
+    <h2>Good to know</h2>
+    <p>ACARS Logbook is a personal record-keeping tool. Your official records and pay stubs govern. The Flight Brief
+    is for reference only and is not an official weather briefing.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="l"><a href="/"><img src="/assets/logo-eagle.png" alt="Lloyd Industries home"></a><span>&copy; <span id="y">2026</span> Lloyd Industries</span></div>
+    <span>ACARS Logbook · <a href="mailto:acarslogbook@lloyd-industries.com">acarslogbook@lloyd-industries.com</a></span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

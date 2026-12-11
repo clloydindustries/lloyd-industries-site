@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACARS Logbook: Privacy Policy · Lloyd Industries</title>
+<meta name="description" content="How the ACARS Logbook app handles your data: your logbook stays on your device, no accounts, no ads, no tracking.">
+<meta name="theme-color" content="#011567">
+<link rel="canonical" href="https://lloyd-industries.com/acars-logbook/privacy">
+<!-- Served at lloyd-industries.com/acars-logbook/privacy. Source: ACARS Logbook repo store/privacy.html -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --navy: #011567;
+  --deep: #030a2a;
+  --plate: #0b1a52;
+  --line: #24397f;
+  --gold: #f8c838;
+  --silver: #d7dbe6;
+  --sub: #a3acc9;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh; display: flex; flex-direction: column;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #0d2a8a 0%, rgba(13,42,138,0) 60%),
+    linear-gradient(180deg, #021050 0%, var(--deep) 70%);
+  background-attachment: fixed;
+  color: var(--silver);
+  font-family: var(--body);
+}
+/* faint blueprint grid, same as the home page */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(120,150,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,150,255,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 70%, transparent 100%);
+}
+a { color: var(--gold); }
+main { position: relative; z-index: 2; flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 40px 20px 56px; display: grid; gap: 28px; }
+.top { display: grid; justify-items: center; text-align: center; gap: 16px; }
+.top img { width: min(300px, 70vw); height: auto; display: block; filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.02; margin: 0; color: #fff; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--gold); }
+.lede { max-width: 60ch; margin: 0; font-size: 1.12rem; line-height: 1.6; color: var(--sub); }
+
+.case {
+  position: relative; padding: 30px 30px 26px; background: linear-gradient(180deg, #0b1a52, #071140);
+  border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
+  line-height: 1.6;
+}
+.case .label { position: absolute; left: 22px; top: -12px; font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; background: var(--gold); color: var(--navy); padding: 3px 10px; font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 1.35rem; color: #fff; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h2:first-of-type { margin-top: 6px; }
+.case p, .case li { color: var(--silver); }
+.case ul { padding-left: 1.2em; margin: 8px 0; }
+.case li { margin: 6px 0; }
+.case li::marker { color: var(--gold); }
+.case b { color: #fff; font-weight: 600; }
+.meta { font-family: var(--mono); font-size: .76rem; letter-spacing: .06em; color: var(--sub); display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.chip { border: 1px solid var(--line); background: rgba(11,26,82,.7); padding: 7px 12px; }
+.chip b { color: var(--gold); font-weight: 600; }
+
+footer { position: relative; z-index: 2; border-top: 3px solid var(--gold); background: var(--navy); }
+footer .in { max-width: 1120px; margin: 0 auto; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: .9rem; color: var(--sub); }
+footer img { height: 26px; width: auto; display: block; }
+footer .l { display: flex; align-items: center; gap: 12px; }
+footer a { color: var(--sub); }
+@media (max-width: 640px) { main { padding-top: 28px; } .case { padding: 26px 18px 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="top">
+    <a href="/"><img src="/assets/logo-full.png" alt="Lloyd Industries"></a>
+    <span class="eyebrow"><span class="dot"></span>ACARS Logbook</span>
+    <h1>Privacy <em>Policy</em></h1>
+    <p class="lede">ACARS Logbook is a pilot logbook. Your logbook lives on your own device. There are no accounts, no ads,
+    no analytics or tracking, and nothing is sold or shared for advertising.</p>
+  </section>
+
+  <section class="meta" aria-label="About this policy">
+    <span class="chip">Effective <b>December 2, 2026</b></span>
+    <span class="chip">Developer <b>Lloyd Industries</b></span>
+  </section>
+
+  <article class="case">
+    <span class="label">PRIVACY · ACARS LOGBOOK</span>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li>Your flights, roster, settings and pay settings.</li>
+      <li>ACARS photos you take. They are read on the device (text recognition runs on the device) and deleted
+          automatically after 30 days.</li>
+      <li>Your NOC calendar link and your FlightAware key. These never leave the device except to talk to the
+          service they belong to (below).</li>
+    </ul>
+
+    <h2>What leaves your device, and only when you use it</h2>
+    <ul>
+      <li><b>Reports and feedback.</b> Only when you press send after the confirmation screen: the text of the crash
+          report, scan report or your message and the app version; with feedback, a screenshot and a reply email only if
+          you add them; with a scan report, the ACARS photo only if you choose. They go to the developer through a
+          Cloudflare server and are used only to answer you, fix problems and improve reading of ACARS pages.</li>
+      <li><b>Sync between your devices</b> (optional, off until you pair). Your flights, roster, saved filters and settings (including pay settings) are encrypted on your
+          device with a key that only your devices have (from your sync code), then passed through a Cloudflare server.
+          The server cannot read them. Each message is deleted as soon as all your devices have received it, and anything
+          not received is deleted after 30 days. The server keeps a random device number and a device label (for example
+          "iPad") so your devices can find each other; stopping sync removes them. Photos, your schedule link and your
+          FlightAware key are never synced.</li>
+      <li><b>Your airline schedule</b>, if you add a NOC calendar link: the app downloads it directly from your
+          airline's server.</li>
+      <li><b>Weather</b>: airport codes are sent to aviationweather.gov (US government) to get METARs and TAFs.</li>
+      <li><b>FlightAware lookup</b>, if you add your own FlightAware key: the flight number and date are sent to
+          FlightAware with your key.</li>
+      <li><b>Updates to the ACARS page formats</b>: the app downloads reading rules for new ACARS layouts. Nothing about
+          you is sent.</li>
+      <li><b>Backups</b>: only when you choose Back up, to wherever you choose to save or share the file.</li>
+    </ul>
+
+    <h2>Security</h2>
+    <p>Everything the app sends travels over encrypted connections (HTTPS). Synced logbook data is also encrypted
+    end to end, as described above.</p>
+
+    <h2>Your choices and deleting data</h2>
+    <ul>
+      <li>Reports are never sent without your confirmation.</li>
+      <li>Sync is off unless you turn it on, and "Stop syncing here" turns it off.</li>
+      <li>Deleting the app deletes everything it stored on your device.</li>
+      <li>To have reports you sent deleted, or with any question, email the developer:
+          <a href="mailto:acarslogbook@lloyd-industries.com">acarslogbook@lloyd-industries.com</a>.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>ACARS Logbook is made for pilots and is not directed at children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="l"><a href="/"><img src="/assets/logo-eagle.png" alt="Lloyd Industries home"></a><span>&copy; <span id="y">2026</span> Lloyd Industries</span></div>
+    <span>ACARS Logbook · <a href="mailto:acarslogbook@lloyd-industries.com">acarslogbook@lloyd-industries.com</a></span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
